@@ -864,31 +864,43 @@
 
 <section id="conversation" class="py-12 bg-orange-50 border-t border-orange-100">
     <div class="container mx-auto px-4">
-        <div class="text-center mb-8">
-            <span class="text-orange-600 font-bold tracking-wider uppercase text-sm">SURVIVAL CHINESE</span>
-            <h2 class="text-2xl font-bold text-slate-800 mt-2"><i class="fa-solid fa-language text-orange-500"></i> 원클릭 생존 회화</h2>
-            <p class="text-slate-500 mt-1 text-sm">버튼을 눌러 현지인에게 화면을 보여주세요.</p>
+        <div class="text-center mb-8 [word-break:keep-all]">
+            <span class="text-orange-600 font-bold tracking-wider uppercase text-sm">CAMPUS &amp; TRAVEL CHINESE</span>
+            <h2 class="text-2xl font-bold text-slate-800 mt-2"><i class="fa-solid fa-language text-orange-500"></i> 대학생 실전 · 원클릭 회화</h2>
+            <p class="text-slate-500 mt-1 text-sm">대학 교류·기업 탐방부터 자유일정까지,<br class="sm:hidden"> 버튼을 눌러 현지인에게 바로 보여주세요.</p>
         </div>
         <div class="max-w-4xl mx-auto space-y-8">
             <div>
-                <h3 class="font-bold text-slate-700 mb-3 ml-2">식당 &amp; 쇼핑</h3>
+                <h3 class="font-bold text-cyan-800 mb-3 ml-2 flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap text-cyan-600"></i> 대학 교류 &amp; 기업 탐방</h3>
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-                    <button onclick="showPhrase('🍺', '시원한 맥주/물 주세요', '피지우/쉐이 삥더', '请给我冰啤酒/水')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">🍺</div><div class="text-xs font-bold">시원한 맥주/물</div></button>
-                    <button onclick="showPhrase('🌿', '고수 빼주세요', '부야오 샹차이', '不要香菜')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">🌿</div><div class="text-xs font-bold">고수 빼주세요</div></button>
-                    <button onclick="showPhrase('🧾', '계산할게요 (알리페이)', '마이단, 쯔푸바오', '买单，支付宝')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">🧾</div><div class="text-xs font-bold">계산 (알리페이)</div></button>
-                    <button onclick="showPhrase('💰', '이거 얼마예요?', '쩌거 뚜어샤오 치앤?', '这个多少钱？')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">💰</div><div class="text-xs font-bold">얼마예요?</div></button>
-                    <button onclick="showPhrase('📉', '조금만 깎아주세요', '피앤이 이디앤바', '便宜一点吧')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">📉</div><div class="text-xs font-bold">깎아주세요</div></button>
-                    <button onclick="showPhrase('🚫', '고수/매운맛 빼주세요', '부야오 샹차이/부야오 라', '不要香菜/不要辣')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">🚫</div><div class="text-xs font-bold">맵지 않게</div></button>
+                    <button onclick="showPhrase('👋', '안녕하세요, 한국 강원대 학생입니다', '니하오, 워 스 한궈 장위앤 다쉬에 쉐셩', '你好，我是韩国江原大学的学生。')" class="bg-white p-3 rounded-xl shadow-sm border border-cyan-200 hover:bg-cyan-50 transition text-center"><div class="text-2xl mb-1">👋</div><div class="text-xs font-bold">강원대 학생 소개</div></button>
+                    <button onclick="showPhrase('🤝', '전공이 무엇인가요?', '니 쉬에 션머 좐예?', '你学什么专业？')" class="bg-white p-3 rounded-xl shadow-sm border border-cyan-200 hover:bg-cyan-50 transition text-center"><div class="text-2xl mb-1">🤝</div><div class="text-xs font-bold">전공 물어보기</div></button>
+                    <button onclick="showPhrase('🤖', 'AI 기술이 정말 인상적이에요!', '런궁즈넝 지슈 쩐 링런 인샹 션커!', '人工智能技术真令人印象深刻！')" class="bg-white p-3 rounded-xl shadow-sm border border-cyan-200 hover:bg-cyan-50 transition text-center"><div class="text-2xl mb-1">🤖</div><div class="text-xs font-bold">AI 기술 감상</div></button>
+                    <button onclick="showPhrase('💬', '위챗(WeChat) 친구 추가해도 될까요?', '커이 자 이거 웨이신 마?', '可以加一个微信吗？')" class="bg-white p-3 rounded-xl shadow-sm border border-cyan-200 hover:bg-cyan-50 transition text-center"><div class="text-2xl mb-1">💬</div><div class="text-xs font-bold">위챗 친구 추가</div></button>
+                    <button onclick="showPhrase('❓', '질문 하나 드려도 될까요?', '칭원 커이 원 이거 원티 마?', '请问可以问一个问题吗？')" class="bg-white p-3 rounded-xl shadow-sm border border-cyan-200 hover:bg-cyan-50 transition text-center"><div class="text-2xl mb-1">❓</div><div class="text-xs font-bold">질문 요청하기</div></button>
+                    <button onclick="showPhrase('📷', '함께 기념사진 찍어도 될까요?', '커이 이치 허잉 마?', '可以一起合影吗？')" class="bg-white p-3 rounded-xl shadow-sm border border-cyan-200 hover:bg-cyan-50 transition text-center"><div class="text-2xl mb-1">📷</div><div class="text-xs font-bold">함께 기념사진</div></button>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-bold text-slate-700 mb-3 ml-2">식당 &amp; 카페 · 결제</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    <button onclick="showPhrase('⭐', '이 가게 대표 메뉴 추천해 주세요', '칭 투이지앤 쩌리더 자오파이차이', '请推荐这里的招牌菜。')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">⭐</div><div class="text-xs font-bold">대표 메뉴 추천</div></button>
+                    <button onclick="showPhrase('🌿', '고수 빼고 덜 맵게 해주세요', '부야오 샹차이, 샤오라', '不要香菜，少辣。')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">🌿</div><div class="text-xs font-bold">고수 빼고 덜 맵게</div></button>
+                    <button onclick="showPhrase('📱', '알리페이/위챗페이로 결제할게요', '워 융 쯔푸바오 / 웨이신 푸콴', '我用支付宝/微信付款。')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">📱</div><div class="text-xs font-bold">알리페이·위챗 결제</div></button>
+                    <button onclick="showPhrase('📶', '와이파이 비밀번호가 어떻게 되나요?', '칭원 Wi-Fi 미마 스 뚜어샤오?', '请问Wi-Fi密码是多少？')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">📶</div><div class="text-xs font-bold">와이파이 비번</div></button>
+                    <button onclick="showPhrase('🥡', '남은 음식 포장해 주세요', '마판 빵 워 다바오', '麻烦帮我打包。')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">🥡</div><div class="text-xs font-bold">포장해 주세요</div></button>
+                    <button onclick="showPhrase('🧾', '계산서(영수증) 주세요', '마이단, 칭 게이 워 샤오퍄오', '买单，请给我小票。')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">🧾</div><div class="text-xs font-bold">계산·영수증 요청</div></button>
                 </div>
             </div>
             <div>
                 <h3 class="font-bold text-slate-700 mb-3 ml-2">이동 &amp; 긴급</h3>
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-                    <button onclick="showPhrase('🚾', '화장실이 어디인가요?', '시쇼우지앤 짜이나리?', '洗手间在哪里？')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">🚾</div><div class="text-xs font-bold">화장실</div></button>
-                    <button onclick="showPhrase('📍', '여기로 가주세요', '칭 다오 쩌얼', '请到这儿')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">📍</div><div class="text-xs font-bold">여기로 가주세요</div></button>
-                    <button onclick="showPhrase('📸', '사진 좀 찍어주세요', '칭 빵 워 파이자오', '请帮我拍照')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">📸</div><div class="text-xs font-bold">사진 찍어주세요</div></button>
-                    <button onclick="showPhrase('🆘', '도와주세요! 길을 잃었어요', '칭 빵빵워, 워 미루러', '请帮帮我，我迷路了')" class="bg-white p-3 rounded-xl shadow-sm border border-red-300 bg-red-50 hover:bg-red-100 transition text-center"><div class="text-2xl mb-1">🆘</div><div class="text-xs font-bold text-red-700">길 잃음</div></button>
-                    <button onclick="showPhrase('🏥', '병원/약국이 필요해요', '워 쉬야오 취 이위앤/야오디앤', '我需要去医院/药店')" class="bg-white p-3 rounded-xl shadow-sm border border-red-300 bg-red-50 hover:bg-red-100 transition text-center"><div class="text-2xl mb-1">🏥</div><div class="text-xs font-bold text-red-700">병원/약국</div></button>
+                    <button onclick="showPhrase('🚇', '가장 가까운 지하철역이 어디인가요?', '쭈이진더 띠티에잔 짜이나얼?', '最近的地铁站在哪儿？')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">🚇</div><div class="text-xs font-bold">가까운 지하철역</div></button>
+                    <button onclick="showPhrase('📍', '이 주소로 가주세요 (택시·디디)', '마판 다오 쩌거 띠즈', '麻烦到这个地址。')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">📍</div><div class="text-xs font-bold">이 주소로 가주세요</div></button>
+                    <button onclick="showPhrase('🚾', '화장실이 어디에 있나요?', '칭원 시쇼우지앤 짜이나얼?', '请问洗手间在哪儿？')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">🚾</div><div class="text-xs font-bold">화장실 위치</div></button>
+                    <button onclick="showPhrase('📸', '사진 한 장만 찍어주실 수 있나요?', '능 빵 워먼 파이장 자오피앤 마?', '能帮我们拍张照片吗？')" class="bg-white p-3 rounded-xl shadow-sm border border-orange-200 hover:bg-orange-100 transition text-center"><div class="text-2xl mb-1">📸</div><div class="text-xs font-bold">사진 촬영 부탁</div></button>
+                    <button onclick="showPhrase('🆘', '도와주세요! 길을 잃었어요', '칭 빵빵워, 워 미루러', '请帮帮我，我迷路了！')" class="bg-white p-3 rounded-xl shadow-sm border border-red-300 bg-red-50 hover:bg-red-100 transition text-center"><div class="text-2xl mb-1">🆘</div><div class="text-xs font-bold text-red-700">길 잃음</div></button>
+                    <button onclick="showPhrase('🏥', '가장 가까운 병원/약국이 어디인가요?', '쭈이진더 이위앤/야오디앤 짜이나얼?', '最近的医院/药店在哪儿？')" class="bg-white p-3 rounded-xl shadow-sm border border-red-300 bg-red-50 hover:bg-red-100 transition text-center"><div class="text-2xl mb-1">🏥</div><div class="text-xs font-bold text-red-700">가까운 병원/약국</div></button>
                 </div>
             </div>
         </div>
