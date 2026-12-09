@@ -1413,7 +1413,7 @@ async function refreshWeather() {
             const now = new Date();
             const hh = String(now.getHours()).padStart(2, '0');
             const mm = String(now.getMinutes()).padStart(2, '0');
-            updatedEl.textContent = `방금 업데이트 (${hh}:${mm} 기준) · 출발 전·행사 기간에도 자동 반영`;
+            updatedEl.textContent = `방금 업데이트 (${hh}:${mm} 기준)`;
         }
     } catch (e) {
         ['weather-hangzhou', 'weather-shanghai'].forEach((id) => {
