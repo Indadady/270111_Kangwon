@@ -766,19 +766,38 @@
         </div>
         <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="bg-white p-6 rounded-2xl shadow-md border border-blue-100 flex flex-col">
-                <h3 class="font-bold text-lg text-slate-800 mb-4 flex items-center gap-2"><i class="fa-solid fa-cloud-sun text-blue-500"></i> 5일 날씨 예보 (항주 · 상해)</h3>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <h3 class="font-bold text-lg text-slate-800 flex items-center gap-2">
+                        <i class="fa-solid fa-cloud-sun text-blue-500"></i>
+                        <span>실시간 5일 날씨 예보</span>
+                    </h3>
+                    <div class="flex items-center gap-1.5">
+                        <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+                            <span class="relative flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                            </span>
+                            LIVE
+                        </span>
+                        <button type="button" id="weather-refresh-btn" onclick="refreshWeather()" class="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-blue-600 bg-slate-100 hover:bg-blue-50 px-2 py-0.5 rounded-full transition" title="날씨 새로고침">
+                            <i class="fa-solid fa-rotate-right" id="weather-refresh-icon"></i>
+                            <span>새로고침</span>
+                        </button>
+                    </div>
+                </div>
+                <p id="weather-updated-at" class="text-[11px] text-slate-400 font-medium mb-4">실시간 기상 데이터 연동 중...</p>
                 <div class="space-y-4 mb-4 flex-1">
                     <div>
                         <div class="flex items-center justify-between mb-2">
                             <p class="text-xs font-extrabold text-cyan-700"><i class="fa-solid fa-location-dot mr-1"></i>항주 (1~2일차)</p>
-                            <span class="text-[10px] text-slate-400 font-medium">FlyZoo · AI시티 · 알리바바</span>
+                            <span id="weather-now-hangzhou" class="text-[11px] font-bold text-cyan-700 bg-cyan-50 border border-cyan-100 px-2 py-0.5 rounded-full">현재 확인 중...</span>
                         </div>
                         <div id="weather-hangzhou" class="grid grid-cols-5 gap-2"><div class="text-center text-sm text-slate-500 col-span-5 py-3">불러오는 중...</div></div>
                     </div>
                     <div>
                         <div class="flex items-center justify-between mb-2">
                             <p class="text-xs font-extrabold text-indigo-700"><i class="fa-solid fa-location-dot mr-1"></i>상해 (2~5일차)</p>
-                            <span class="text-[10px] text-slate-400 font-medium">포동 · IRIC · 동화대</span>
+                            <span id="weather-now-shanghai" class="text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-full">현재 확인 중...</span>
                         </div>
                         <div id="weather-shanghai" class="grid grid-cols-5 gap-2"><div class="text-center text-sm text-slate-500 col-span-5 py-3">불러오는 중...</div></div>
                     </div>
@@ -1340,9 +1359,15 @@ function setDDayLogic() {
     }
     badge.classList.remove('hidden');
 }
-function renderWeatherGrid(containerId, weatherData) {
+function renderWeatherGrid(containerId, nowId, weatherData) {
     const weatherMap = {0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌧️',53:'🌧️',55:'🌧️',61:'☔',63:'☔',65:'☔',71:'❄️',73:'❄️',75:'❄️',95:'⛈️'};
     const container = document.getElementById(containerId);
+    const nowEl = document.getElementById(nowId);
+    if (nowEl && weatherData?.current) {
+        const curIcon = weatherMap[weatherData.current.weather_code] || '🌥️';
+        const curTemp = Math.round(weatherData.current.temperature_2m);
+        nowEl.textContent = `현재 ${curIcon} ${curTemp}°C`;
+    }
     if (!container || !weatherData?.daily) {
         if (container) container.innerHTML = '<div class="text-xs text-red-500 col-span-5 text-center py-2">날씨 정보를 불러오지 못했습니다.</div>';
         return;
@@ -1354,25 +1379,41 @@ function renderWeatherGrid(containerId, weatherData) {
         const icon = weatherMap[codes[i]] || '🌥️';
         const tMax = Math.round(weatherData.daily.temperature_2m_max[i]);
         const tMin = Math.round(weatherData.daily.temperature_2m_min[i]);
-        html += `<div class="bg-slate-50 border border-slate-100 rounded-xl p-2 text-center shadow-sm"><div class="text-[10px] text-slate-500 font-bold mb-1">${dateStr}</div><div class="text-xl md:text-2xl mb-1">${icon}</div><div class="text-[10px] font-bold"><span class="text-red-500">${tMax}°</span> <span class="text-blue-500">${tMin}°</span></div></div>`;
+        const todayBadge = i === 0 ? '<span class="block text-[9px] text-emerald-600 font-extrabold leading-none mb-0.5">오늘</span>' : '';
+        html += `<div class="bg-slate-50 border ${i === 0 ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-100'} rounded-xl p-2 text-center shadow-sm">${todayBadge}<div class="text-[10px] text-slate-500 font-bold mb-1">${dateStr}</div><div class="text-xl md:text-2xl mb-1">${icon}</div><div class="text-[10px] font-bold"><span class="text-red-500">${tMax}°</span> <span class="text-blue-500">${tMin}°</span></div></div>`;
     }
     container.innerHTML = html || '<div class="text-xs text-red-500 col-span-5 text-center py-2">날씨 정보가 없습니다.</div>';
 }
-async function fetchWidgets() {
+async function refreshWeather() {
+    const iconEl = document.getElementById('weather-refresh-icon');
+    const updatedEl = document.getElementById('weather-updated-at');
+    if (iconEl) iconEl.classList.add('fa-spin');
     try {
         const [hzRes, shRes] = await Promise.all([
-            fetch('https://api.open-meteo.com/v1/forecast?latitude=30.2741&longitude=120.1551&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=5'),
-            fetch('https://api.open-meteo.com/v1/forecast?latitude=31.2304&longitude=121.4737&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=5')
+            fetch('https://api.open-meteo.com/v1/forecast?latitude=30.2741&longitude=120.1551&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=5'),
+            fetch('https://api.open-meteo.com/v1/forecast?latitude=31.2304&longitude=121.4737&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Asia%2FShanghai&forecast_days=5')
         ]);
         const [hzData, shData] = await Promise.all([hzRes.json(), shRes.json()]);
-        renderWeatherGrid('weather-hangzhou', hzData);
-        renderWeatherGrid('weather-shanghai', shData);
+        renderWeatherGrid('weather-hangzhou', 'weather-now-hangzhou', hzData);
+        renderWeatherGrid('weather-shanghai', 'weather-now-shanghai', shData);
+        if (updatedEl) {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            updatedEl.textContent = `방금 업데이트 (${hh}:${mm} 기준) · 접속 시점 실시간 자동 반영`;
+        }
     } catch (e) {
         ['weather-hangzhou', 'weather-shanghai'].forEach((id) => {
             const el = document.getElementById(id);
             if (el) el.innerHTML = '<div class="text-xs text-red-500 col-span-5 text-center py-2">날씨 정보를 불러오지 못했습니다.</div>';
         });
+        if (updatedEl) updatedEl.textContent = '실시간 날씨를 불러오지 못했습니다. 새로고침을 눌러 주세요.';
+    } finally {
+        if (iconEl) iconEl.classList.remove('fa-spin');
     }
+}
+async function fetchWidgets() {
+    await refreshWeather();
     try {
         const rateData = await (await fetch('https://api.exchangerate-api.com/v4/latest/CNY')).json();
         const realKrw = Math.round(rateData.rates.KRW * 1.015);
