@@ -69,6 +69,31 @@
         .leaflet-tooltip-top.custom-map-tooltip::before { border-top-color: rgba(255,255,255,.95) !important; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        #nav-scroll {
+            position: relative;
+            cursor: grab;
+            overscroll-behavior-x: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+        #nav-scroll.is-dragging { cursor: grabbing; user-select: none; }
+        #nav-scroll.is-dragging a { pointer-events: none; }
+        .nav-scroll-wrap { position: relative; flex: 1; min-width: 0; }
+        .nav-scroll-wrap::before,
+        .nav-scroll-wrap::after {
+            content: '';
+            position: absolute; top: 0; bottom: 0; width: 28px; z-index: 2;
+            pointer-events: none; opacity: 0; transition: opacity .2s ease;
+        }
+        .nav-scroll-wrap::before {
+            left: 0;
+            background: linear-gradient(to right, rgba(255,255,255,.95), rgba(255,255,255,0));
+        }
+        .nav-scroll-wrap::after {
+            right: 0;
+            background: linear-gradient(to left, rgba(255,255,255,.95), rgba(255,255,255,0));
+        }
+        .nav-scroll-wrap.show-left::before { opacity: 1; }
+        .nav-scroll-wrap.show-right::after { opacity: 1; }
         .animate-fade-in-up { animation: fadeInUp .8s ease-out forwards; }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes lockShake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
@@ -181,26 +206,28 @@
             </a>
             <span id="d-day-badge" class="hidden bg-cyan-600 text-white text-[10px] px-2 py-0.5 rounded-full font-bold whitespace-nowrap"></span>
         </div>
-        <div class="flex-1 min-w-0 overflow-x-auto no-scrollbar">
-            <div class="flex items-center gap-0.5 md:gap-4 whitespace-nowrap pr-2">
-                <a href="#home" class="px-2.5 md:px-3 py-2 text-sm font-bold text-slate-600 hover:text-cyan-600 rounded-lg">홈</a>
-                <a href="#highlights" class="px-2.5 md:px-3 py-2 text-sm font-bold text-cyan-600 rounded-lg">핵심포인트</a>
-                <a href="#flight" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">항공</a>
-                <a href="#seat-checkin" class="px-2.5 md:px-3 py-2 text-sm font-bold text-sky-700 hover:bg-sky-50 rounded-lg">좌석·체크인</a>
-                <a href="#visa-entry" class="px-2.5 md:px-3 py-2 text-sm font-bold text-red-700 hover:bg-red-50 rounded-lg">무비자·입국카드</a>
-                <a href="#map-section" class="px-2.5 md:px-3 py-2 text-sm font-bold text-purple-600 hover:text-purple-800 rounded-lg"><i class="fa-solid fa-map-location-dot mr-1"></i>동선지도</a>
-                <a href="#schedule" class="px-2.5 md:px-3 py-2 text-sm font-bold text-slate-800 hover:text-cyan-600 rounded-lg">세부일정</a>
-                <a href="#places" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">탐방지</a>
-                <a href="#insight" class="px-2.5 md:px-3 py-2 text-sm font-bold text-rose-600 hover:text-rose-800 rounded-lg">특강</a>
-                <a href="#university" class="px-2.5 md:px-3 py-2 text-sm font-bold text-emerald-700 hover:text-emerald-900 rounded-lg">대학교류</a>
-                <a href="#hotel" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">호텔</a>
-                <a href="#video" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">영상</a>
-                <a href="#widgets" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">날씨/환율</a>
-                <a href="#china-prep" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">알리페이</a>
-                <a href="#conversation" class="px-2.5 md:px-3 py-2 text-sm font-bold text-orange-500 hover:text-orange-700 rounded-lg">생존회화</a>
-                <a href="#check" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">준비물</a>
-                <a href="#safety" class="px-2.5 md:px-3 py-2 text-sm font-bold text-red-600 rounded-lg">안전/긴급</a>
-                <a href="#ai-guide" class="px-2.5 md:px-3 py-2 text-sm font-bold text-indigo-600 hover:text-indigo-800 rounded-lg">AI안내</a>
+        <div class="nav-scroll-wrap">
+            <div id="nav-scroll" class="overflow-x-auto no-scrollbar">
+                <div class="flex items-center gap-0.5 md:gap-4 whitespace-nowrap pr-2">
+                    <a href="#home" class="px-2.5 md:px-3 py-2 text-sm font-bold text-slate-600 hover:text-cyan-600 rounded-lg">홈</a>
+                    <a href="#highlights" class="px-2.5 md:px-3 py-2 text-sm font-bold text-cyan-600 rounded-lg">핵심포인트</a>
+                    <a href="#flight" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">항공</a>
+                    <a href="#seat-checkin" class="px-2.5 md:px-3 py-2 text-sm font-bold text-sky-700 hover:bg-sky-50 rounded-lg">좌석·체크인</a>
+                    <a href="#visa-entry" class="px-2.5 md:px-3 py-2 text-sm font-bold text-red-700 hover:bg-red-50 rounded-lg">무비자·입국카드</a>
+                    <a href="#map-section" class="px-2.5 md:px-3 py-2 text-sm font-bold text-purple-600 hover:text-purple-800 rounded-lg"><i class="fa-solid fa-map-location-dot mr-1"></i>동선지도</a>
+                    <a href="#schedule" class="px-2.5 md:px-3 py-2 text-sm font-bold text-slate-800 hover:text-cyan-600 rounded-lg">세부일정</a>
+                    <a href="#places" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">탐방지</a>
+                    <a href="#insight" class="px-2.5 md:px-3 py-2 text-sm font-bold text-rose-600 hover:text-rose-800 rounded-lg">특강</a>
+                    <a href="#university" class="px-2.5 md:px-3 py-2 text-sm font-bold text-emerald-700 hover:text-emerald-900 rounded-lg">대학교류</a>
+                    <a href="#hotel" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">호텔</a>
+                    <a href="#video" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">영상</a>
+                    <a href="#widgets" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">날씨/환율</a>
+                    <a href="#china-prep" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">알리페이</a>
+                    <a href="#conversation" class="px-2.5 md:px-3 py-2 text-sm font-bold text-orange-500 hover:text-orange-700 rounded-lg">생존회화</a>
+                    <a href="#check" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">준비물</a>
+                    <a href="#safety" class="px-2.5 md:px-3 py-2 text-sm font-bold text-red-600 rounded-lg">안전/긴급</a>
+                    <a href="#ai-guide" class="px-2.5 md:px-3 py-2 text-sm font-bold text-indigo-600 hover:text-indigo-800 rounded-lg">AI안내</a>
+                </div>
             </div>
         </div>
     </nav>
@@ -807,7 +834,7 @@
                     <p class="text-xs font-bold text-violet-700 mb-1">2~4일차 (3박) · 상해 포동</p>
                     <h3 class="font-bold text-lg text-slate-800 mb-1">상해 포동 힐튼가든호텔 혹은 동급</h3>
                     <p class="text-sm text-slate-700 font-semibold mb-2">Hilton Garden Inn Shanghai Lujiazui · 예정</p>
-                    <p class="text-sm text-slate-600 leading-relaxed mb-3">포동 내 힐튼가든은 <strong>루자쭈이 신메이 B동 고층</strong>(오피스·호텔 복합)입니다. 거리에서는 일반 오피스 입구처럼 보이며, <strong>로비·프런트는 38층</strong>입니다. (공식 거리 전경 컷이 없어 로비 사진으로 안내)</p>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-3">포동 내 힐튼가든은 <strong>루자쭈이 신메이 B동 고층</strong>(오피스·호텔 복합)입니다. <strong>로비·프런트는 38층</strong>이며, IRIC·동화대·와이탄 필드워크·공항 이동에 편리한 상해 일정 거점입니다.</p>
                     <ul class="text-xs text-slate-600 space-y-1.5">
                         <li><i class="fa-solid fa-check text-violet-600 mr-1.5"></i>상해 3박 연박으로 짐 이동 없는 편안한 일정</li>
                         <li><i class="fa-solid fa-check text-violet-600 mr-1.5"></i>비즈니스 급 트윈 객실 · 호텔 조식 (2인 1실 기준)</li>
@@ -2096,11 +2123,72 @@ window.filterMap = function(day) {
     setMapBtn(day);
     drawMap(day);
 };
+function initNavScroll() {
+    const scroller = document.getElementById('nav-scroll');
+    const wrap = scroller?.closest('.nav-scroll-wrap');
+    if (!scroller || !wrap) return;
+
+    const updateFades = () => {
+        const max = scroller.scrollWidth - scroller.clientWidth;
+        wrap.classList.toggle('show-left', scroller.scrollLeft > 4);
+        wrap.classList.toggle('show-right', max - scroller.scrollLeft > 4);
+    };
+    updateFades();
+    scroller.addEventListener('scroll', updateFades, { passive: true });
+    window.addEventListener('resize', updateFades);
+
+    scroller.addEventListener('wheel', (e) => {
+        if (scroller.scrollWidth <= scroller.clientWidth + 2) return;
+        const mostlyVertical = Math.abs(e.deltaY) >= Math.abs(e.deltaX);
+        if (!mostlyVertical) return;
+        e.preventDefault();
+        scroller.scrollLeft += e.deltaY;
+        updateFades();
+    }, { passive: false });
+
+    let dragging = false;
+    let startX = 0;
+    let startLeft = 0;
+    let moved = false;
+    scroller.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        dragging = true;
+        moved = false;
+        startX = e.clientX;
+        startLeft = scroller.scrollLeft;
+        scroller.classList.add('is-dragging');
+        try { scroller.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    scroller.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 4) moved = true;
+        scroller.scrollLeft = startLeft - dx;
+        updateFades();
+    });
+    const endDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        scroller.classList.remove('is-dragging');
+        if (moved && e?.type === 'click') e.preventDefault();
+    };
+    scroller.addEventListener('pointerup', endDrag);
+    scroller.addEventListener('pointercancel', endDrag);
+    scroller.addEventListener('click', (e) => {
+        if (moved) {
+            e.preventDefault();
+            e.stopPropagation();
+            moved = false;
+        }
+    }, true);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     setDDayLogic();
     initEventDayUI();
     fetchWidgets();
     renderChecklist();
+    initNavScroll();
     const memo = document.getElementById('travel-memo');
     if (memo) {
         const KEY = 'kwu_270111_shanghai_memo_v1';

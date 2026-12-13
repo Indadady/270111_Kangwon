@@ -13,7 +13,7 @@
 | `venue-alibaba-xixi.jpg` | 알리바바 시시 캠퍼스 전경 | Wikimedia — TaobaoCity Alibaba Xixi Park |
 | `venue-alibaba-atrium.jpg` | 알리바바 캠퍼스 아트리움 | TourMaker asset |
 | `venue-robot-2027.jpg` | 석호산 로봇 혁신기지 | TourMaker asset (Hangzhou Binjiang) |
-| `venue-hilton-exterior.jpg` | HGI Lujiazui 로비(38층) | Hilton official gallery (SHAPDGI) · 거리 전경 부재로 로비 사용 |
+| `venue-hilton-exterior.jpg` | HGI Lujiazui 로비(38층) | Hilton official gallery (SHAPDGI) |
 | `venue-hilton-garden.jpg` | HGI Lujiazui 트윈 객실 | Hilton official gallery (SHAPDGI) |
 | `venue-iric-2027.jpg` | IRIC 지능제조·산업용 로봇 공정 | Wikimedia — FANUC 6-axis welding robots |
 | `venue-lecture.jpg` | AI 인프라·클라우드 데이터센터 (특강 연계) | Wikimedia — BalticServers data center |
