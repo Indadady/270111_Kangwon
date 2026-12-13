@@ -94,6 +94,10 @@
         }
         .nav-scroll-wrap.show-left::before { opacity: 1; }
         .nav-scroll-wrap.show-right::after { opacity: 1; }
+        @media (max-width: 768px) {
+            body.event-day #d-day-badge { display: none !important; }
+            #nav-scroll a { padding-top: 0.625rem; padding-bottom: 0.625rem; min-height: 40px; display: inline-flex; align-items: center; }
+        }
         .animate-fade-in-up { animation: fadeInUp .8s ease-out forwards; }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes lockShake { 0%,100% { transform: translateX(0); } 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
@@ -208,25 +212,18 @@
         </div>
         <div class="nav-scroll-wrap">
             <div id="nav-scroll" class="overflow-x-auto no-scrollbar">
-                <div class="flex items-center gap-0.5 md:gap-4 whitespace-nowrap pr-2">
+                <div class="flex items-center gap-1 md:gap-2 whitespace-nowrap pr-2">
                     <a href="#home" class="px-2.5 md:px-3 py-2 text-sm font-bold text-slate-600 hover:text-cyan-600 rounded-lg">홈</a>
-                    <a href="#highlights" class="px-2.5 md:px-3 py-2 text-sm font-bold text-cyan-600 rounded-lg">핵심포인트</a>
                     <a href="#flight" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">항공</a>
-                    <a href="#seat-checkin" class="px-2.5 md:px-3 py-2 text-sm font-bold text-sky-700 hover:bg-sky-50 rounded-lg">좌석·체크인</a>
-                    <a href="#visa-entry" class="px-2.5 md:px-3 py-2 text-sm font-bold text-red-700 hover:bg-red-50 rounded-lg">무비자·입국카드</a>
-                    <a href="#map-section" class="px-2.5 md:px-3 py-2 text-sm font-bold text-purple-600 hover:text-purple-800 rounded-lg"><i class="fa-solid fa-map-location-dot mr-1"></i>동선지도</a>
-                    <a href="#schedule" class="px-2.5 md:px-3 py-2 text-sm font-bold text-slate-800 hover:text-cyan-600 rounded-lg">세부일정</a>
-                    <a href="#places" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">탐방지</a>
+                    <a href="#seat-checkin" class="px-2.5 md:px-3 py-2 text-sm font-bold text-sky-700 hover:bg-sky-50 rounded-lg">좌석</a>
+                    <a href="#visa-entry" class="px-2.5 md:px-3 py-2 text-sm font-bold text-red-700 hover:bg-red-50 rounded-lg">입국</a>
+                    <a href="#map-section" class="px-2.5 md:px-3 py-2 text-sm font-bold text-purple-600 hover:text-purple-800 rounded-lg">동선</a>
+                    <a href="#schedule" class="px-2.5 md:px-3 py-2 text-sm font-bold text-slate-800 hover:text-cyan-600 rounded-lg">일정</a>
                     <a href="#insight" class="px-2.5 md:px-3 py-2 text-sm font-bold text-rose-600 hover:text-rose-800 rounded-lg">특강</a>
-                    <a href="#university" class="px-2.5 md:px-3 py-2 text-sm font-bold text-emerald-700 hover:text-emerald-900 rounded-lg">대학교류</a>
                     <a href="#hotel" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">호텔</a>
-                    <a href="#video" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">영상</a>
-                    <a href="#widgets" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">날씨/환율</a>
-                    <a href="#china-prep" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">알리페이</a>
-                    <a href="#conversation" class="px-2.5 md:px-3 py-2 text-sm font-bold text-orange-500 hover:text-orange-700 rounded-lg">생존회화</a>
+                    <a href="#conversation" class="px-2.5 md:px-3 py-2 text-sm font-bold text-orange-500 hover:text-orange-700 rounded-lg">회화</a>
                     <a href="#check" class="px-2.5 md:px-3 py-2 text-sm font-medium text-slate-600 hover:text-cyan-600 rounded-lg">준비물</a>
-                    <a href="#safety" class="px-2.5 md:px-3 py-2 text-sm font-bold text-red-600 rounded-lg">안전/긴급</a>
-                    <a href="#ai-guide" class="px-2.5 md:px-3 py-2 text-sm font-bold text-indigo-600 hover:text-indigo-800 rounded-lg">AI안내</a>
+                    <a href="#safety" class="px-2.5 md:px-3 py-2 text-sm font-bold text-red-600 rounded-lg">안전</a>
                 </div>
             </div>
         </div>
