@@ -14,8 +14,8 @@
 | `venue-alibaba-atrium.jpg` | 알리바바 캠퍼스 아트리움 | TourMaker asset |
 | `venue-robot-2027.jpg` | 선하오과기(申昊科技) 로봇 쇼룸 | 선하오과기 소개 PPT (申昊科技) |
 | `venue-shenhao-hq.jpg` | 선하오과기 본사 외관 | 선하오과기 소개 PPT (申昊科技) |
-| `venue-hilton-exterior.jpg` | HGI Lujiazui 로비(38층) | Hilton official gallery (SHAPDGI) |
-| `venue-hilton-garden.jpg` | HGI Lujiazui 트윈 객실 | Hilton official gallery (SHAPDGI) |
+| `venue-hilton-exterior.jpg` | HGI 상해고철동역 전경 | 현지 제공 PPT (上海高铁东站希尔顿花园酒店) |
+| `venue-hilton-garden.jpg` | HGI 상해고철동역 트윈룸 | 현지 제공 PPT (上海高铁东站希尔顿花园酒店) |
 | `venue-iric-2027.jpg` | IRIC 지능제조·산업용 로봇 공정 | Wikimedia — FANUC 6-axis welding robots |
 | `venue-lecture.jpg` | AI 인프라·클라우드 데이터센터 (특강 연계) | Wikimedia — BalticServers data center |
 | `venue-donghua.jpg` | 동화대 정문 | TourMaker asset |
